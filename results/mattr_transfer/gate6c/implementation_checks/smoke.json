@@ -1,0 +1,280 @@
+{
+  "smoke_denominator": 10.0244460105896,
+  "edge_count": 179749,
+  "peak_gradient": 0.7760644811638086,
+  "rows": 50,
+  "weight_sha256": "62d0f1e3f513f06d29cfe5669ed1f58106c76e7dce9387e83d601a0ede248e59",
+  "counts": {
+    "forward_batches": 90,
+    "example_forwards": 372,
+    "backward_calls": 30,
+    "optimizer_updates": 30
+  },
+  "stages": [
+    {
+      "stage": "model_loading",
+      "success": true,
+      "seconds": 41.769004134,
+      "forward_batches": 0,
+      "example_forwards": 0,
+      "backward_calls": 0,
+      "optimizer_updates": 0,
+      "peak_allocated_mib": 2529.05615234375,
+      "peak_reserved_mib": 2666.0,
+      "sampled_peak_cpu_rss_mib": 7390.46484375
+    },
+    {
+      "stage": "hard_mask_checks",
+      "success": true,
+      "seconds": 3.4986896009999953,
+      "forward_batches": 13,
+      "example_forwards": 13,
+      "backward_calls": 0,
+      "optimizer_updates": 0,
+      "peak_allocated_mib": 3126.46240234375,
+      "peak_reserved_mib": 3306.0,
+      "sampled_peak_cpu_rss_mib": 1398.1796875
+    },
+    {
+      "stage": "discovery_reference_smoke",
+      "success": true,
+      "seconds": 5.8827719669999965,
+      "forward_batches": 20,
+      "example_forwards": 208,
+      "backward_calls": 0,
+      "optimizer_updates": 0,
+      "peak_allocated_mib": 5082.3408203125,
+      "peak_reserved_mib": 7034.0,
+      "sampled_peak_cpu_rss_mib": 1400.3046875
+    },
+    {
+      "stage": "score_only_smoke",
+      "success": true,
+      "seconds": 29.783332578,
+      "forward_batches": 51,
+      "example_forwards": 51,
+      "backward_calls": 30,
+      "optimizer_updates": 30,
+      "peak_allocated_mib": 5100.91162109375,
+      "peak_reserved_mib": 7596.0,
+      "sampled_peak_cpu_rss_mib": 1734.56640625
+    },
+    {
+      "stage": "pruned_evaluation_smoke",
+      "success": true,
+      "seconds": 2.961014991000013,
+      "forward_batches": 6,
+      "example_forwards": 100,
+      "backward_calls": 0,
+      "optimizer_updates": 0,
+      "peak_allocated_mib": 5592.9755859375,
+      "peak_reserved_mib": 7596.0,
+      "sampled_peak_cpu_rss_mib": 1741.703125
+    }
+  ],
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "torch_version": "2.12.0+cu130",
+  "cuda": "13.0",
+  "smoke_prompt_hashes": [
+    {
+      "clean_sha256": "05bc33672c0c8115efe06362db53aa9b20ebc1bb3a041cec868c7f7f24bc5d4e",
+      "corrupted_sha256": "33fd69afe4940a35c4f1d21433fde4b2777ca342e214e5b8dc2d9bf6a585e33e"
+    },
+    {
+      "clean_sha256": "d03aa16156bc5270d916cbd7f0185eab9032c82a46022fbe8849f18ded5d705c",
+      "corrupted_sha256": "4c9cf19710a6042deea56f37805edba138e1f4cd64d5d0b883af8c18c5cd8d57"
+    },
+    {
+      "clean_sha256": "47712b4b299a651df788ff79f8f3a0105ce8bdc2998899f3427db19e9444f89d",
+      "corrupted_sha256": "dc35f64b56a5a67e6f89bdde30516e48ae3a4b9129042be62f3d47076352b6c8"
+    },
+    {
+      "clean_sha256": "99a3fc6fb99287e58c2ebff5aa5c55db50a561f84263dec648652e096a03482a",
+      "corrupted_sha256": "fea83eed3b6a0251ab9108b18060c43fc2bbe115716f9c1d96a3d948c19af374"
+    },
+    {
+      "clean_sha256": "3ee3bf6539c4dee591b3765acfd9d6ee257a9aa450cc09000cfa0410282b562d",
+      "corrupted_sha256": "6dc7f1db114370359c7a29fd3d450882ffa5b9839e7c373012416c038f242d19"
+    },
+    {
+      "clean_sha256": "45983db511b8736aca49e3a7623e6f6786beff00e5345529bceeed7faf536828",
+      "corrupted_sha256": "01ccac92fc94647f29ee9f8fb796f7a2a2a78cf53a5816677b2bb090f7f8384d"
+    },
+    {
+      "clean_sha256": "6babcc93232b2d23effb1e1e09d9abb2c3c059bf3f3983370e60ed77390f436e",
+      "corrupted_sha256": "e2fb57261286f54b641234d107d9e9ba34de6d68684f231c798da8e7cca32226"
+    },
+    {
+      "clean_sha256": "15e3a1e53bfc0ceb2879fe7cdef926e2dcd876cb610c87380b8f5bb6659c3167",
+      "corrupted_sha256": "f3218836066fe5702dbae95c2c07f0a60a592a7c5e16672081298bbc7f97182f"
+    },
+    {
+      "clean_sha256": "2224210ad5cf10794faa6066e857d12716916fa60660a178f56718a0397a3728",
+      "corrupted_sha256": "1e55bc6ea890f5a9ad2ef48554fc07309b13534dccff6671c79c911f921d977d"
+    },
+    {
+      "clean_sha256": "80bd2b8f776db076dc43e840c76c3a823650a820e1439a6cddcaafca4594b6d9",
+      "corrupted_sha256": "febc41045ee853243b095a741df1c857f9fa5993ae3c113fc3accc921e517d5c"
+    },
+    {
+      "clean_sha256": "23c7770aeaad6d11dd87a5054022b5f0232cd8d1eb9b81dc0f12d855e61ef6ac",
+      "corrupted_sha256": "15164df3270d247a9d5ea658f92d72e77b6057ffccc395df72810357df454560"
+    },
+    {
+      "clean_sha256": "6f85cec92b3b1d4e3e681b02d81be282dd09870172d66ce89e4921d5447a33d1",
+      "corrupted_sha256": "7db3165bbbd7dc837e38c779c0bb6a6bdfb689f3b2ed1ab74953e7eb8739296a"
+    },
+    {
+      "clean_sha256": "6aab927f36b02f2fd91a57204bec1261580a4fe0ab11ac7f504b857ffcf29262",
+      "corrupted_sha256": "fb5474f4c4c57143062d973f41b5fba840801010781f1ec3d30494fa0b515d72"
+    },
+    {
+      "clean_sha256": "481940b624f44ad5532939a396193ee2a0d64cdb7aad92822b4109c9c475c799",
+      "corrupted_sha256": "44f7a460480b23dd633013c1aff130aa783b99470479a593999ea72160f6678a"
+    },
+    {
+      "clean_sha256": "b41bd09b75d098a1f73b4cd9e4e19da4e89043322adc1b4d713e142ab94fcc12",
+      "corrupted_sha256": "4be13bc59656a7e00b4fa3634848dfcfe2c1a53625b31ceef7b518cfce3362c1"
+    },
+    {
+      "clean_sha256": "a476e92655c946aa151a54ba6425b7d330866887f73f213e9f76eb7887541b3c",
+      "corrupted_sha256": "8c50b5aff361a2aa21727ae618322d50d2c3a7a37663920f159260cdc7428d76"
+    },
+    {
+      "clean_sha256": "467acca5c55041f95dca10c962abe11fc91f1a1e10d2c7723f0d6427e22dd00b",
+      "corrupted_sha256": "363a2458337b380ca7e4f5ea46fb2a3da48d620861b9fe9db1143f4a6e93daa5"
+    },
+    {
+      "clean_sha256": "b570c905aec7370f809392399cdef29d76385940d72a8e17aa2ccbbcf1e71e4f",
+      "corrupted_sha256": "eeeda5564aaee8de31cd9b0ac3fbb7b8609e8ce7533cb46807e1ee35d85d0265"
+    },
+    {
+      "clean_sha256": "20e7379b5f25b04e78640c6cacff884fb8a4d4158dee00480282bddce8721c8a",
+      "corrupted_sha256": "5d01805fc66cd616f953b7a828a77113d58100f186e9e98bf17698ae05d5e43f"
+    },
+    {
+      "clean_sha256": "65ecf8c038d2a4f940a18add69d74813fd86037bff0da072d2bd90397274b15d",
+      "corrupted_sha256": "c46f9afb8e2347c4ca6f395e1bc7133882f86e3542c6ed9f05f55d8929dc84c4"
+    },
+    {
+      "clean_sha256": "3869c7bddfb3ae1cbdf51ceedabb74ea1bae4fbe9b9725538d238df5403e7f9e",
+      "corrupted_sha256": "ba2e34e9b70a8294a1abb345eb98e8de6feb722b473471135e0207edc696a344"
+    },
+    {
+      "clean_sha256": "6fe71e44fbc33b6a05aa18e6b8a3689ac8092cdf4336774b599420524ef3645f",
+      "corrupted_sha256": "35015cdca1472d61385b411f4252e8a0e275c3839c77e4ec801a613a65bcde8b"
+    },
+    {
+      "clean_sha256": "4f1f3e46e69242dfa60a38e495db876903a1be1fdcbf8c6ce0285f5455406687",
+      "corrupted_sha256": "02da4e8e94bae3d6872b768fd4696fbccb7f0ec3941750c115338bebb3d2e102"
+    },
+    {
+      "clean_sha256": "05ad99f4efc2cae8c0a86579da68dce85d9336cc9d42f1848b9f821a0a571183",
+      "corrupted_sha256": "2348c326cfefac15082c50fac93963b7af31142d191564ccd7ea9d155b0a7125"
+    },
+    {
+      "clean_sha256": "1e82f387c9fddf469579fdd90f3c3ad835508b2a0f899503b4606d011b70c4b2",
+      "corrupted_sha256": "e1f7a0dd72e46fcf5450e1effa5b701cb6394085bd0b529a93b237a76fca58a8"
+    },
+    {
+      "clean_sha256": "4bd46e782d34b10130f1534a4139298402962e4686ea1b715823e198a0a26835",
+      "corrupted_sha256": "9f4109885494386680238a2109bf5792382cc5c2aa2541f2df0714866151d925"
+    },
+    {
+      "clean_sha256": "c61251b26485963e732ce5a339b6498a5c45f35a3f16a50dffdeaec464d68b47",
+      "corrupted_sha256": "5e5e7febb33829f2faf06fb32ed9f5c9b42ec85fb5b0eba9802d440001b97f47"
+    },
+    {
+      "clean_sha256": "5df65da856647e58101c9f06a84b3a8f4bf96ca77837e68f2825a999c3f94d72",
+      "corrupted_sha256": "8f2de06878448fccf270785cc7024abcb2f9e90b481ecf9525113693f3a5820a"
+    },
+    {
+      "clean_sha256": "39b1f58cbf5412c383d2154b225db9aab680911150b2eb520fca04e6cb3d588d",
+      "corrupted_sha256": "36ba1234ec6d4c408cca6b57e649705e3da384bf81558e4f0529b8253e7db2bc"
+    },
+    {
+      "clean_sha256": "26cf8a89de00c8872919e831202020674c89c31bf55364396f1996d7c881868f",
+      "corrupted_sha256": "b36eec36af7437812fbc485240636634b954a4b8512f9318072ff1b8e0bfd393"
+    },
+    {
+      "clean_sha256": "7363ec24846d3e7fbe1fe54e68900e2a746a14b430f52fbdf273034ba809e807",
+      "corrupted_sha256": "1bfe24769d6400098432b95a7ca0ad394b31e014d59f6d378c4e438caa0c2a02"
+    },
+    {
+      "clean_sha256": "b54b1093c2498fb77c3b1347b8988ee15ccec6fe68237100a889f30880f4e584",
+      "corrupted_sha256": "93a0328417895e2a6d3e1ac2e6c05e0762efaefffa926bb8a3ba0533fe21347e"
+    },
+    {
+      "clean_sha256": "e9eff56027a7599b6c81a277bcfd7fd0d8acfad157b110ee7cd521e3a525e638",
+      "corrupted_sha256": "5b9f277932c7138b3ad363bcb531b653c7968a2271c7887210e3eec1129d9366"
+    },
+    {
+      "clean_sha256": "d126b5d0cf0f1555a2eb35d47fa5413c8654376584bc80e9547a0e5d05b54886",
+      "corrupted_sha256": "015ae3a7d582b956cec1869399a2b13a8eba3a868a57eebec6fa939cc55d9180"
+    },
+    {
+      "clean_sha256": "c61544dd68d375d7b3105dabab4fc092a5d88dda12814e3e1108d3e50d8833c7",
+      "corrupted_sha256": "d65d07604cee676cd37d5a9b6c1725d54f220c275e0f7e36cf8f643573e6562e"
+    },
+    {
+      "clean_sha256": "8a64550afee5b83d7aba57fde5f585c26845a9aa1f61f6dc15d82753eee807a7",
+      "corrupted_sha256": "66cf11cc9bb8bde59c8718f59b2fae56503254c144512fa1c0e9bbd466a04c06"
+    },
+    {
+      "clean_sha256": "d556520e0c71b456fe439007b39f9031f9fe051cd510343fbaaccaa76697cd7d",
+      "corrupted_sha256": "f5290a8d03a6630391920a441c6051de5cb147721d80d284bf04d5bb7f41a101"
+    },
+    {
+      "clean_sha256": "8602bb7a3cf6bbfe622260e9a26c85e447d314116aa7a6fd03f755f5a1169493",
+      "corrupted_sha256": "7234c9d6a08947be960973b05e2e0e9271d22a2aebcbff2e5e22bef4829c8690"
+    },
+    {
+      "clean_sha256": "5d9b791bdd696da019a3e43996fbf69878e68d72754bd30971102f0a88d0e6b3",
+      "corrupted_sha256": "736f2bf3eed695a1cb963c7829daa79407705b6a3d2b6c37b3da7f794c1271e1"
+    },
+    {
+      "clean_sha256": "c5d53c343dcceace0ef3eb3b25724565297f2b62758481dfd105e05a622ae40d",
+      "corrupted_sha256": "ee8329204c29bf8efd25f8d0ac2c62e5f02026036a477f9428f319fbe49c35a1"
+    },
+    {
+      "clean_sha256": "deb45d862cb177ac043e0240aeceb100aae35a7473e50687e407413bc502f666",
+      "corrupted_sha256": "c326f73088a19bc84b05b88367d6ebeb679422c9cd4ffd26204b3f9abf5ae33b"
+    },
+    {
+      "clean_sha256": "bcac273b7bd0e02c4059566a7b51d0c3b61415ba8e4b01bf91c1d756ac83ddbe",
+      "corrupted_sha256": "2990352d7131cec9844b1df46d7826d866b2c29607f07a4de9a1cf5f51a21fdb"
+    },
+    {
+      "clean_sha256": "f1f8c083c564f8f2a5247b1933afbb48f3ed407c257802011a23dc4c9b302aed",
+      "corrupted_sha256": "a702166fe8d7096d207281402d61f7323f055b7e954a00a25b709c661fa7cdf9"
+    },
+    {
+      "clean_sha256": "619e4b4ac251bbca7c78cf0b6df04a3f366e7220cb9b9aedf458cf275f4e7732",
+      "corrupted_sha256": "ae292883441bd7fcd21d1abe1d6746321d0290efcd038e8f11ec6fd5922fc9cd"
+    },
+    {
+      "clean_sha256": "694681cdc333256373fec28512920629c2bdf9822e362d6896a9c30d7718efd3",
+      "corrupted_sha256": "b7d56ef15878b6ff3e507b8256611678116d9a4793c0327acd9c6b94a8ef1398"
+    },
+    {
+      "clean_sha256": "87e96f1dd5a09d789551c584e1e732d07b30c2b16dfe0f889892d4fbf9e904a6",
+      "corrupted_sha256": "3a6b0b46dba66f362b3b17a7d4ad4e4e2ef04e2f5e897e4abbbb53dde9826db4"
+    },
+    {
+      "clean_sha256": "97d333e7784b0c20b654f9e226d34a26fbf98fb7baa86268edd40cf6223179d3",
+      "corrupted_sha256": "69fdf0bcb2b5c9c42db1a23cb6a996db74d3c0e233430d8a4168df4097da4415"
+    },
+    {
+      "clean_sha256": "027ff3d94e21e6c3844cbbb2bb0d9b368e624a4408ec28497772bbc2de2e43d5",
+      "corrupted_sha256": "91bf1e4ce56115123145d547e5eebf2a7b58e018df7f8c59ebdaf25207bc8dc1"
+    },
+    {
+      "clean_sha256": "06babd4fc0542b66b1eb8c022f131e765d7310f4b4b09abbbcc6ceeb14a62425",
+      "corrupted_sha256": "ae7082ae4a97c99edbc8e5a66cd827b1351f480e846c10eae08e5ac916a5ffbe"
+    },
+    {
+      "clean_sha256": "b13eb170d069d7d462a6840ae5e38bd50293c8a35500f5d02596c8752825ec2e",
+      "corrupted_sha256": "2f1ed0fee21a281836b7fb0369085765b4be7e241ea2c470c64e2115e1ea2766"
+    }
+  ]
+}

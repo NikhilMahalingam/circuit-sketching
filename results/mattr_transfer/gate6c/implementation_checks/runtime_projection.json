@@ -1,0 +1,9 @@
+{
+  "projected_seconds": 64928.084954750535,
+  "training_seconds_per_update": 0.9927777526,
+  "evaluation_seconds_per_example_per_circuit": 0.059220299820000266,
+  "after_pilot": false,
+  "initial_reference_rate_estimated": true,
+  "approved": false,
+  "limit_seconds": 86400
+}

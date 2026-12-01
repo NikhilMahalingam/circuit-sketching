@@ -1,0 +1,80 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B",
+  "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "tokenizer_hashes": {
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "c91efca15ceff6e9ee9424db58a6f59cd41294e550a86cbd07e3c1fb500b34f9"
+  },
+  "architecture": [
+    "Qwen2ForCausalLM"
+  ],
+  "layers": 24,
+  "heads": 14,
+  "kv_heads": 2,
+  "hidden": 896,
+  "commits": {
+    "mattr": "af82b2eef145dd3e66c793a413352d6931a152d7",
+    "mib": "582fdbc8a2b0f7063a265c8f94851fd2a3aa5480",
+    "eap": "3fb341eafdaba63632954aecbbb96b4b08e13d02"
+  },
+  "edges": 179749,
+  "groups": 1033,
+  "absent_edges": 193164,
+  "edge_order_sha256": "6843d616589e1fa67895ab222f4a50b4a2f840eeb2a04b06882af3a3d6778478",
+  "group_ids_sha256": "b393f4f0b0f5e703d3c94791dcb1bf8ffcbcf3d5488f1f843d6051b33d80c946",
+  "dataset_revision": "e5f3468f3af4c0883be35cd3bced8c711c95d286",
+  "primary_cap": 642,
+  "proportional_caps": [
+    332,
+    642,
+    996,
+    1638,
+    3541
+  ],
+  "data": {
+    "train": {
+      "raw": 10000,
+      "official_filtered": 10000,
+      "eligible": 10000,
+      "single_token_triples": 10000,
+      "aligned": 10000,
+      "official_filtered_template_counts": {
+        "After {name_A} and {name_B} finished their work at the {place}, {name_C} gave a {object} to": 1105,
+        "After {name_A} and {name_B} spent some time at the {place}, {name_C} offered a {object} to": 1119,
+        "After {name_A} and {name_B} went to the {place}, {name_C} gave a {object} to": 1056,
+        "As {name_A} and {name_B} left the {place}, {name_C} gave a {object} to": 1072,
+        "At the {place}, {name_A} and {name_B} found a {object}. {name_C} gave it to": 1098,
+        "Just as {name_A} and {name_B} were leaving the {place}, {name_C} offered a {object} to": 1050,
+        "Then, {name_A} and {name_B} had a long argument, and afterwards {name_C} said to": 337,
+        "When {name_A} and {name_B} got a {object} at the {place}, {name_C} decided to give the {object} to": 1075,
+        "While {name_A} and {name_B} were commuting to the {place}, {name_C} gave a {object} to": 1049,
+        "While {name_A} and {name_B} were working at the {place}, {name_C} gave a {object} to": 1039
+      },
+      "raw_fingerprint": "bec97e758137f2ee",
+      "cache_sha256": "4aa4f5570fa6d5deca309e9e19c89b70f68dde380262df9bf8184d0bccbfb23f"
+    },
+    "validation": {
+      "raw": 10000,
+      "official_filtered": 10000,
+      "eligible": 10000,
+      "single_token_triples": 10000,
+      "aligned": 10000,
+      "official_filtered_template_counts": {
+        "After the lunch, {name_A} and {name_B} went to the {place}. {name_C} gave a {object} to": 1199,
+        "Afterwards, {name_A} and {name_B} went to the {place}. {name_C} gave a {object} to": 1210,
+        "Friends {name_A} and {name_B} found a {object} at the {place}. {name_C} gave it to": 1241,
+        "Later, {name_A} and {name_B} met at the {place}. {name_C} bought a {object} for": 1175,
+        "Once {name_A} and {name_B} finished at the {place}, {name_C} gave a {object} to": 1166,
+        "Then, {name_A} and {name_B} had a long argument. Afterwards {name_C} said to": 335,
+        "Then, {name_A} and {name_B} were thinking about going to the {place}. {name_C} wanted to give a {object} to": 1250,
+        "When {name_A} and {name_B} were done exploring the {place}, {name_C} decided to give a {object} to": 1244,
+        "While {name_A} and {name_B} relaxed at the {place}, {name_C} presented a {object} to": 1180
+      },
+      "raw_fingerprint": "e5dec7669eef82e8",
+      "cache_sha256": "55a9185b007b8c872b6da17ae435846d90ff188b1afc4d2235852b59c7df1676"
+    }
+  },
+  "eligible_requirement": 10000,
+  "model_forwards": 0,
+  "outcome": "discovery_pool_eligible"
+}

@@ -1,0 +1,85 @@
+{
+  "passed": true,
+  "rows": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "prompt_hashes": [
+    "05bc33672c0c8115efe06362db53aa9b20ebc1bb3a041cec868c7f7f24bc5d4e",
+    "33fd69afe4940a35c4f1d21433fde4b2777ca342e214e5b8dc2d9bf6a585e33e",
+    "47712b4b299a651df788ff79f8f3a0105ce8bdc2998899f3427db19e9444f89d",
+    "4c9cf19710a6042deea56f37805edba138e1f4cd64d5d0b883af8c18c5cd8d57",
+    "99a3fc6fb99287e58c2ebff5aa5c55db50a561f84263dec648652e096a03482a",
+    "d03aa16156bc5270d916cbd7f0185eab9032c82a46022fbe8849f18ded5d705c",
+    "dc35f64b56a5a67e6f89bdde30516e48ae3a4b9129042be62f3d47076352b6c8",
+    "fea83eed3b6a0251ab9108b18060c43fc2bbe115716f9c1d96a3d948c19af374"
+  ],
+  "weight_sha256": "62d0f1e3f513f06d29cfe5669ed1f58106c76e7dce9387e83d601a0ede248e59",
+  "counts": {
+    "forward_batches": 32,
+    "example_forwards": 128,
+    "backward_calls": 0,
+    "optimizer_updates": 0
+  },
+  "stages": [
+    {
+      "stage": "model_loading",
+      "success": true,
+      "seconds": 56.78059338699998,
+      "forward_batches": 0,
+      "example_forwards": 0,
+      "backward_calls": 0,
+      "optimizer_updates": 0,
+      "peak_allocated_mib": 2529.05615234375,
+      "peak_reserved_mib": 2666.0,
+      "sampled_peak_cpu_rss_mib": 7338.42578125
+    },
+    {
+      "stage": "references",
+      "success": true,
+      "seconds": 6.9651378959999874,
+      "forward_batches": 4,
+      "example_forwards": 16,
+      "backward_calls": 0,
+      "optimizer_updates": 0,
+      "peak_allocated_mib": 3240.740234375,
+      "peak_reserved_mib": 3462.0,
+      "sampled_peak_cpu_rss_mib": 2025.37890625
+    },
+    {
+      "stage": "official_retention_grid",
+      "success": true,
+      "seconds": 3.4888896869999826,
+      "forward_batches": 16,
+      "example_forwards": 64,
+      "backward_calls": 0,
+      "optimizer_updates": 0,
+      "peak_allocated_mib": 3240.740234375,
+      "peak_reserved_mib": 3462.0,
+      "sampled_peak_cpu_rss_mib": 1451.37109375
+    },
+    {
+      "stage": "actual_edge_caps",
+      "success": true,
+      "seconds": 4.743059984000013,
+      "forward_batches": 12,
+      "example_forwards": 48,
+      "backward_calls": 0,
+      "optimizer_updates": 0,
+      "peak_allocated_mib": 3240.740234375,
+      "peak_reserved_mib": 3462.0,
+      "sampled_peak_cpu_rss_mib": 1453.328125
+    }
+  ],
+  "official_grid_points": 10,
+  "caps": [
+    116,
+    332,
+    642,
+    996,
+    1638,
+    3541
+  ]
+}
