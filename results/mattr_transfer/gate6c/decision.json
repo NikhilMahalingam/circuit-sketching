@@ -1,0 +1,28 @@
+{
+  "classification": "Compact gain only",
+  "cmd": {
+    "first": 0.016515500339664806,
+    "comparator": 0.013787668766232705,
+    "difference": 0.0027278315734321004,
+    "interval": [
+      -0.0005469974872233937,
+      0.005769532095776977
+    ],
+    "unstable": 0
+  },
+  "accuracy": {
+    "first": 0.955078125,
+    "comparator": 0.728515625,
+    "difference": 0.2265625,
+    "interval": [
+      0.19140625,
+      0.26171875
+    ],
+    "unstable": 0
+  },
+  "relative_cmd": 19.78457431551312,
+  "margin_percent": 36.264288653680666,
+  "cmd_superior": false,
+  "cmd_noninferior": false,
+  "compact_superior": true
+}
