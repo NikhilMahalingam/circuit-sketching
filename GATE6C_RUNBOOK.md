@@ -1,5 +1,31 @@
 # Gate 6C manual WSL runbook
 
+## Follow-up control on a completed Gate 6C workspace
+
+[Five-seed comparison and interpretation](GATE6C_HIERARCHY_CONTROL_REPORT.md)
+
+Run this once in WSL with the original results, environment and GPU available.
+
+```bash
+cd '/mnt/h/GenAI Research/sketch_prune'
+bash scripts/gate6c/run_flat_control.sh
+```
+
+Add `--check` for read-only verification and replay of the six saved hierarchical evaluations. The normal command validates the original audit, dependencies, cohorts and streams before training. It writes only the follow-up campaign under `results/mattr_transfer/gate6c_flat/`. Keep the MAttr Python sources unchanged until it finishes. The same command resumes after interruption using checksummed checkpoints every 100 updates. No elapsed-time cutoff applies.
+
+The five ordinary MAttr runs use one score per edge, the Gate 6C squared-margin objective, seeds 42–46 and 5,000 updates each. The runner evaluates these and their mean-rank ensemble on the same 512 confirmation prompts. It reuses the six corresponding hierarchical evaluations. No new EAP-IG or original-loss runs are needed.
+
+Read `paired.csv` for hierarchical minus ordinary differences. The seed mean averages the five matched comparisons. The ensemble row compares the two aggregated rankings. Negative CMD and KL differences favor hierarchy, as do positive accuracy differences. Accuracy is a fraction. Intervals resample prompts within templates with rankings fixed. This follow-up reuses a previously inspected cohort and is exploratory. Check actual sizes under the 642-edge cap in `metrics.csv`, all budgets in `curves.csv` and new stage costs in `compute.csv`.
+
+To verify a completed control and rebuild the paired plot with the local checkpoints and evaluation vectors, run from the repository root in WSL.
+
+```bash
+source scripts/gate5g/_environment.sh
+"$GATE5G_PYTHON" scripts/gate6c/audit_flat.py
+```
+
+## Original Gate 6C campaign
+
 The campaign uses the pinned Gate 6A/B Python environment and its official MIB IOI cache. Keep prior cohort manifests in the shared workspace for exclusion verification. Use an RTX 3060 or a GPU with sufficient memory. Run preflight on the same device used for the registered jobs.
 
 ```bash

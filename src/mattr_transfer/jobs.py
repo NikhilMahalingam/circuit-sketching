@@ -247,15 +247,21 @@ def train(out, arm, seed, pilot=False):
     assert selection["protocol_sha256"]==sha(out/TRAIN)
     if not pilot:
         require_pilot(out)
+    train_trajectory(out,out,p,arm,seed,training_identity(out,p,arm,seed))
+
+
+def train_trajectory(source,out,p,arm,seed,ident):
+    """Share the exact Gate 6C streams and objective with the independent-edge control."""
+    if arm not in (*ARMS,"flat") or seed not in SEEDS:
+        raise ValueError("Unknown arm or seed")
     key=f"{arm}_s{seed}"
     folder=out/"training"/key
     folder.mkdir(parents=True,exist_ok=True)
-    ident=training_identity(out,p,arm,seed)
     if verified(folder,ident):
         check_files(read(folder/"rankings.json"),out)
         return
-    frame=pd.read_csv(out/"discovery.csv",keep_default_na=False)
-    plan=pd.read_csv(out/f"stream_{seed}.csv",float_precision="round_trip")
+    frame=pd.read_csv(source/"discovery.csv",keep_default_na=False)
+    plan=pd.read_csv(source/f"stream_{seed}.csv",float_precision="round_trip")
     def callback(original, loss, env, ds, meter, options, before):
         model,graph=meter.model,env["graph"]
         assert before==p["weight_sha256"] and torch.cuda.get_device_name()==p["hardware"]
@@ -263,9 +269,9 @@ def train(out, arm, seed, pilot=False):
         assert len(graph.edges)==edges
         ids=groups(graph)
         assert sha256(ids.astype("<i8").tobytes()).hexdigest()==p["configuration"]["group_ids_sha256"]
-        ad=Hierarchy(ids,device="cuda",gamma=0)
-        if arm=="m1q":
-            with np.load(out/"targets.npz",allow_pickle=False) as targets:
+        ad=Hierarchy(kind="bypass") if arm=="flat" else Hierarchy(ids,device="cuda",gamma=0)
+        if arm in ("m1q","flat"):
+            with np.load(source/"targets.npz",allow_pickle=False) as targets:
                 full=torch.as_tensor(targets["full"],device="cuda").detach()
             original_loss=loss
             loss=with_logits(original_loss,model,env,lambda logits,labels,row:
@@ -276,6 +282,9 @@ def train(out, arm, seed, pilot=False):
         for step in (1000,5000):
             cp=folder/"checkpoints"/f"step_{step:06d}.pt"
             state=checked_checkpoint(cp,ident)
+            if arm=="flat":
+                assert state["scores"].shape==(edges,) and torch.isfinite(state["scores"]).all()
+                assert torch.equal(state["scores"],state["effective_scores"])
             log=np.asarray(state["train_log"])
             np.testing.assert_array_equal(log[:,1],plan.k.iloc[:step])
             assert np.isfinite(log).all()
@@ -382,15 +391,19 @@ def eval_identity(out,p,role,key):
 
 
 def evaluate(out,role,key):
+    p=protocol(out)
+    ident=eval_identity(out,p,role,key)
+    return evaluate_ranking(out,out,p,role,key,ident)
+
+
+def evaluate_ranking(source,out,p,role,key,ident):
     configure_runtime()
     from transformer_lens import HookedTransformer
     from eap.graph import Graph
-    p=protocol(out)
-    ident=eval_identity(out,p,role,key)
     folder=out/"evaluations"/role/key
     if verified(folder,ident):
         return read(folder/"metrics.json")
-    frame=pd.read_csv(out/(role+".csv"),keep_default_na=False)
+    frame=pd.read_csv(source/(role+".csv"),keep_default_na=False)
     folder.mkdir(parents=True,exist_ok=True)
     with attempt(out,f"eval_{role}_{key}") as work:
         meter=LiveAccounting(work)
@@ -403,7 +416,7 @@ def evaluate(out,role,key):
                 ds=dataset(model,frame,"validation")
                 graph=Graph.from_model(model)
                 assert len(graph.edges)==p["configuration"]["edges"]
-                context=dict(protocol=sha(out/TRAIN),col=ident["cohort_sha256"],model=model_identity(model),
+                context=dict(protocol=ident["training_sha256"],col=ident["cohort_sha256"],model=model_identity(model),
                              positions=position_identity(model,ds,20))
             with meter.stage("references"),torch.no_grad():
                 cache=out/"cache"/role
